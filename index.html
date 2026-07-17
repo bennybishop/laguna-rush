@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#071b26" />
+    <meta name="description" content="Laguna Rush is a retro arcade water-taxi game set in Venice." />
+    <title>Laguna Rush</title>
+  </head>
+  <body>
+    <div id="game"></div>
+
+    <div id="boot" class="overlay">
+      <div class="poster">
+        <p class="eyebrow">VENICE ARCADE TAXI</p>
+        <h1>LAGUNA<br /><span>RUSH</span></h1>
+        <p class="tagline">Drift. Skim. Deliver. Get paid.</p>
+        <button id="play-button" type="button" class="arcade-button">TAKE THE WHEEL</button>
+        <p id="boot-message" class="small">Keyboard · Gamepad · Touchscreen</p>
+      </div>
+    </div>
+
+    <header id="hud" class="hidden">
+      <section class="hud-block time-block">
+        <span class="label">SERVICE</span>
+        <strong id="time">FREE ROAM</strong>
+      </section>
+      <section class="hud-block money-block">
+        <span class="label">CASH</span>
+        <strong id="money">€ 0</strong>
+      </section>
+    </header>
+
+    <div id="style-score" class="style-score hidden">
+      <span>STYLE</span><strong id="style-points">0</strong>
+    </div>
+
+    <div id="mission-card" class="mission-card hidden">
+      <div id="portrait" class="portrait">😎</div>
+      <div>
+        <span id="passenger-type" class="label">PASSENGER</span>
+        <strong id="passenger-name">Waiting</strong>
+        <p id="passenger-line">Slow down near a passenger dock.</p>
+      </div>
+    </div>
+
+    <div id="objective" class="objective hidden">
+      <span id="objective-arrow">▼</span>
+      <div><small>DESTINATION</small><strong id="destination">RIALTO</strong></div>
+      <b id="distance">120 m</b>
+    </div>
+
+    <div id="combo" class="combo hidden"><strong id="combo-value">x2</strong><span id="combo-label">DRIFT!</span></div>
+    <div id="drift-status" class="drift-status hidden">DRIFT!</div>
+    <div id="toast" class="toast hidden">RISKY PASS +100</div>
+    <div id="speed-lines" class="speed-lines" aria-hidden="true"></div>
+    <div id="impact-flash" class="impact-flash" aria-hidden="true"></div>
+    <div id="runtime-error" class="runtime-error hidden" role="alert"></div>
+
+    <div id="speedometer" class="speedometer hidden">
+      <strong id="speed">0</strong><span>KM/H</span>
+      <div class="boost-track"><i id="boost-level"></i></div><small>BOOST</small>
+    </div>
+
+    <aside id="tide" class="tide">
+      <span>TIDE</span>
+      <div class="tide-track"><i id="tide-level"></i></div>
+      <b id="tide-name">LOW</b>
+    </aside>
+
+    <canvas id="minimap" width="180" height="140"></canvas>
+
+    <div id="free-roam" class="free-roam hidden">
+      <button id="shift-button" class="arcade-button">START 10-MINUTE SHIFT</button>
+      <p>Explore freely or start a shift and pick up passengers.</p>
+    </div>
+
+    <div id="results" class="overlay hidden">
+      <div class="results-panel">
+        <p class="eyebrow">SHIFT COMPLETE</p>
+        <h2 id="result-rank">RANK B</h2>
+        <dl>
+          <div><dt>Rides</dt><dd id="result-rides">0</dd></div>
+          <div><dt>Best combo</dt><dd id="result-combo">x1</dd></div>
+          <div><dt>Earnings</dt><dd id="result-money">€ 0</dd></div>
+        </dl>
+        <button id="continue-button" class="arcade-button">BACK TO VENICE</button>
+      </div>
+    </div>
+
+    <div id="mobile-controls" aria-label="Touch controls">
+      <div class="touch-cluster movement">
+        <div id="drive-stick" class="drive-stick" data-drive-stick aria-label="Steering joystick">
+          <span class="stick-arrow">▲</span>
+          <span class="stick-left">◀</span>
+          <span class="stick-right">▶</span>
+          <i id="drive-stick-knob"></i>
+        </div>
+      </div>
+      <div class="touch-cluster actions">
+        <button type="button" data-control="drift" class="drift">DRIFT</button>
+        <button type="button" data-control="boost" class="boost">BOOST</button>
+      </div>
+    </div>
+
+    <div id="help" class="help hidden">
+      <b>WASD / Arrows</b> drive · <b>Space</b> drift · <b>Shift</b> boost · Stuck: hold Drift + Boost
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+.pnpm-store/
+dist/
+*.zip
+*.log
+*.local
+.chrome-*/
+.agents/
+.codex/
+DEBUG_HANDOFF.md
